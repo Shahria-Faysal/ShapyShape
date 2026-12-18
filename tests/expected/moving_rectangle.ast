@@ -1,0 +1,12 @@
+Program
+|-- Canvas 1280 x 720  [1:1]
+|   |-- background "#151515"  [2:5]
+|   |-- fps 60  [3:5]
+|   `-- duration 5s  [4:5]
+`-- Shape rectangle 'box'  [7:1]
+    |-- Property position(200, 300)  [8:5]
+    |-- Property size(150, 100)  [9:5]
+    |-- Property fill("#FF5733")  [10:5]
+    `-- Animation  [12:5]
+        |-- duration 3s  [14:9]
+        `-- Tween x: 200 -> 900  [13:9]

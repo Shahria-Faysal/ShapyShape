@@ -1,0 +1,63 @@
+// Loading spinner: looping tweens on several shapes at once.
+// A hexagon turns, a bar spins behind it, and three dots pulse one after another
+// (each dot's keyframes are shifted in time).
+canvas 400 400 {
+    background: "#1E1E24";
+    fps: 30;
+    duration: 3s;
+}
+
+// A bar through the middle. Lines rotate around their midpoint, so this one
+// turns like a propeller; it is declared first so the hexagon covers its center.
+line hand {
+    start(200, 100);
+    end(200, 300);
+    stroke("#E0AAFF");
+    strokeWidth(6);
+    animate { rotate: 0 -> 360; duration: 1.5s; loop: true; }
+}
+
+polygon core {
+    position(200, 200);
+    radius(40);
+    corners(6);
+    fill("#7B2CBF");
+    animate { rotate: 0 -> 360; duration: 3s; loop: true; }
+}
+
+circle dot1 {
+    position(120, 320);
+    radius(14);
+    fill("#C77DFF");
+    animate {
+        loop: true;
+        keyframe 0s   { scale(1.6); opacity(100); }
+        keyframe 0.5s { scale(1);   opacity(40); }
+        keyframe 1.5s { scale(1);   opacity(40); }
+    }
+}
+
+circle dot2 {
+    position(200, 340);
+    radius(14);
+    fill("#C77DFF");
+    animate {
+        loop: true;
+        keyframe 0s   { scale(1);   opacity(40); }
+        keyframe 0.5s { scale(1.6); opacity(100); }
+        keyframe 1s   { scale(1);   opacity(40); }
+        keyframe 1.5s { scale(1);   opacity(40); }
+    }
+}
+
+circle dot3 {
+    position(280, 320);
+    radius(14);
+    fill("#C77DFF");
+    animate {
+        loop: true;
+        keyframe 0s   { scale(1);   opacity(40); }
+        keyframe 1s   { scale(1.6); opacity(100); }
+        keyframe 1.5s { scale(1);   opacity(40); }
+    }
+}

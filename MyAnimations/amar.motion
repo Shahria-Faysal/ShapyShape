@@ -1,0 +1,32 @@
+// 1. The canvas: size, background, speed, length
+canvas 800 600 {
+    background: "#101820";
+    fps: 60;
+    duration: 4s;
+}
+
+// 2. A shape: type, name, then its properties
+circle ball {
+    position(100, 300);
+    radius(40);
+    fill("#00C2FF");
+
+    // 3. How it moves
+    animate {
+        x: 100 -> 700;
+        duration: 3s;
+        ease: easeInOut;
+    }
+}
+circle ball2 {
+    position(200, 300);
+    radius(20);
+    fill("#f5e614");
+
+    // 3. How it moves
+    animate {
+        x: 700 -> 100;
+        duration: 3s;
+        ease: easeInOut;
+    }
+}

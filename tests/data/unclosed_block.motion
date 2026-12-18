@@ -1,0 +1,10 @@
+canvas 1280 720 {
+    fps 60;
+}
+
+rectangle box {
+    position(100, 100);
+    animate {
+        x: 100 -> 900;
+        duration: 3s;
+    }

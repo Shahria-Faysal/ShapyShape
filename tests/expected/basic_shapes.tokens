@@ -1,0 +1,66 @@
+  2:1    KW_CANVAS        canvas
+  2:8    INTEGER          1280           value=1280
+  2:13   INTEGER          720            value=720
+  2:17   LBRACE           {
+  3:5    KW_BACKGROUND    background
+  3:16   STRING           "#151515"
+  3:25   SEMICOLON        ;
+  4:5    KW_FPS           fps
+  4:9    INTEGER          60             value=60
+  4:11   SEMICOLON        ;
+  5:5    KW_DURATION      duration
+  5:13   COLON            :
+  5:15   TIME             5s             value=5
+  5:17   SEMICOLON        ;
+  6:1    RBRACE           }
+  8:1    KW_RECTANGLE     rectangle
+  8:11   IDENTIFIER       box
+  8:15   LBRACE           {
+  9:5    KW_POSITION      position
+  9:13   LPAREN           (
+  9:14   INTEGER          200            value=200
+  9:17   COMMA            ,
+  9:19   INTEGER          300            value=300
+  9:22   RPAREN           )
+  9:23   SEMICOLON        ;
+ 10:5    KW_SIZE          size
+ 10:9    LPAREN           (
+ 10:10   INTEGER          150            value=150
+ 10:13   COMMA            ,
+ 10:15   INTEGER          100            value=100
+ 10:18   RPAREN           )
+ 10:19   SEMICOLON        ;
+ 11:5    KW_FILL          fill
+ 11:9    LPAREN           (
+ 11:10   STRING           "#FF5733"
+ 11:19   RPAREN           )
+ 11:20   SEMICOLON        ;
+ 12:5    KW_ROTATE        rotate
+ 12:11   LPAREN           (
+ 12:12   MINUS            -
+ 12:13   INTEGER          15             value=15
+ 12:15   RPAREN           )
+ 12:16   SEMICOLON        ;
+ 14:5    KW_ANIMATE       animate
+ 14:13   LBRACE           {
+ 15:9    IDENTIFIER       x
+ 15:10   COLON            :
+ 15:12   INTEGER          100            value=100
+ 15:16   ARROW            ->
+ 15:19   INTEGER          900            value=900
+ 15:22   SEMICOLON        ;
+ 16:9    KW_DURATION      duration
+ 16:17   COLON            :
+ 16:19   TIME             0.5s           value=0.5
+ 16:23   SEMICOLON        ;
+ 17:9    KW_EASE          ease
+ 17:13   COLON            :
+ 17:15   KW_EASE_IN_OUT   easeInOut
+ 17:24   SEMICOLON        ;
+ 18:9    KW_LOOP          loop
+ 18:13   COLON            :
+ 18:15   KW_TRUE          true
+ 18:19   SEMICOLON        ;
+ 19:5    RBRACE           }
+ 20:1    RBRACE           }
+ 21:1    EOF

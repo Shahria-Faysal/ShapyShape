@@ -1,0 +1,14 @@
+// The export example from the brief: 5 seconds at 60 fps = 300 frames.
+// A small canvas keeps the automated test fast.
+canvas 320 240 {
+    background: "#101820";
+    fps: 60;
+    duration: 5s;
+}
+
+circle dot {
+    position(40, 120);
+    radius(16);
+    fill("#00C2FF");
+    animate { x: 40 -> 280; duration: 5s; ease: easeInOut; }
+}

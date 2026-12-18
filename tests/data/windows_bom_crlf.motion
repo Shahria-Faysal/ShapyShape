@@ -1,0 +1,20 @@
+﻿// Saved like Windows Notepad does: UTF-8 byte order mark + CRLF line endings.
+canvas 320 240 {
+    background: "#101820";
+    fps: 30;
+    duration: 1s;
+}
+
+rectangle bar {
+    position(60, 80);
+    size(80, 16);
+    fill("#FF5733");
+    animate { x: 60 -> 260; rotate: 0 -> 180; duration: 1s; }
+}
+
+circle ball {
+    position(160, 200);
+    radius(20);
+    fill("#00C2FF");
+    animate { y: 200 -> 60; opacity: 100 -> 30; duration: 1s; }
+}

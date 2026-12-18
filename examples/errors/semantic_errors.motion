@@ -1,0 +1,26 @@
+// INTENTIONALLY BROKEN: shows semantic errors (stage 5).
+// The program parses correctly but does not make sense. Semantic analysis
+// keeps going and reports EVERY problem, in source order.
+//
+//   motionc compile examples/errors/semantic_errors.motion
+//
+// Expected (5 errors):
+//   fps above the maximum of 120
+//   a circle cannot have a 'size' (rectangles only)
+//   opacity above 100
+//   the name 'ball' is declared twice
+//   a tween without a 'duration'
+canvas 400 300 { fps: 240; duration: 2s; }
+
+circle ball {
+    position(200, 150);
+    radius(40);
+    size(10, 10);
+    opacity(150);
+}
+
+circle ball {
+    position(100, 100);
+    radius(20);
+    animate { x: 100 -> 300; }
+}

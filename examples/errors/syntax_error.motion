@@ -1,0 +1,17 @@
+// INTENTIONALLY BROKEN: shows a syntax error (stage 3).
+// Every word is valid, but they are not in a valid order: the parser stops
+// at the first problem and suggests the keyword that was probably meant.
+//
+//   motionc compile examples/errors/syntax_error.motion
+//
+// Expected:
+//   syntax_error.motion:15:5
+//   Syntax Error: Expected a property name, 'animate' or '}', but found
+//   identifier 'postion'. Did you mean 'position'?
+canvas 400 300 { fps: 30; duration: 2s; }
+
+rectangle box {
+    size(80, 80);
+    postion(200, 150);
+    fill("#00C2FF");
+}

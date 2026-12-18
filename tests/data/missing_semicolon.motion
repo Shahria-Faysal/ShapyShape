@@ -1,0 +1,9 @@
+canvas 1280 720 {
+    fps 60;
+}
+
+circle ball {
+    position(500, 300);
+    radius(60)
+    fill("#00C2FF");
+}

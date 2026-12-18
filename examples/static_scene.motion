@@ -1,0 +1,62 @@
+// Phase 6 demo: all five shapes, drawn as a still picture.
+// Shows fill, stroke, strokeWidth, rotation, scale and opacity.
+canvas 800 600 {
+    background: "#1B1F2A";
+    fps: 30;
+    duration: 5s;
+}
+
+rectangle card {
+    position(190, 170);
+    size(220, 120);
+    fill("#FF5733");
+    stroke("#FFFFFF");
+    strokeWidth(6);
+    rotate(20);
+}
+
+circle sun {
+    position(560, 160);
+    radius(70);
+    fill("#FFD400");
+    stroke("#FF8A00");
+    strokeWidth(10);
+}
+
+ellipse pond {
+    position(190, 440);
+    radiusX(130);
+    radiusY(55);
+    fill("#00C2FF");
+    stroke("#FFFFFF");
+    strokeWidth(4);
+    rotate(-25);
+}
+
+line beam {
+    start(330, 330);
+    end(760, 470);
+    stroke("#7CFFB2");
+    strokeWidth(12);
+}
+
+polygon gem {
+    position(560, 440);
+    radius(75);
+    corners(6);
+    fill("#A855F7");
+    stroke("#FFFFFF");
+    strokeWidth(5);
+    rotate(15);
+    scale(1.2);
+}
+
+// Overlap and opacity: a half-transparent circle on top of the others.
+circle ghost {
+    position(400, 300);
+    radius(60);
+    fill("#FFFFFF");
+    stroke("#000000");
+    strokeWidth(8);
+    opacity(50);
+}

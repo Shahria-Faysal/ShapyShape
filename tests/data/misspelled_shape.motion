@@ -1,0 +1,2 @@
+canvas 100 100 { fps: 30; duration: 1s; }
+rectngle box { position(50, 50); size(10, 10); }

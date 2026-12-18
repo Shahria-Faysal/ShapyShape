@@ -1,0 +1,42 @@
+// Keyframes on a rectangle, an eased tween on a circle.
+canvas 800 600 {
+    background "#101820";
+    fps 30;
+    duration: 4s;
+}
+
+rectangle box {
+    position(100, 100);
+    size(100, 100);
+    fill("#FF5733");
+    stroke("#FFFFFF");
+    strokeWidth(2);
+
+    animate {
+        keyframe 0s {
+            position(100, 100);
+            rotate(0);
+        }
+        keyframe 2s {
+            position(500, 100);
+            rotate(90);
+        }
+        keyframe 4s {
+            position(500, 500);
+            rotate(180);
+        }
+    }
+}
+
+circle ball {
+    position(400, 300);
+    radius(40);
+    fill("#00C2FF");
+
+    animate {
+        opacity: 100 -> 20;
+        duration: 2s;
+        ease: easeInOut;
+        loop: true;
+    }
+}

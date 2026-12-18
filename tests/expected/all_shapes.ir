@@ -1,0 +1,71 @@
+IR Program
+Canvas
+  size        1280 x 720
+  background  #101820
+  fps         30
+  duration    6s
+Shapes: 5
+
+Shape 0: rectangle "card"
+  center      (200, 150)
+  size        240 x 140
+  fill        #FF5733
+  stroke      #FFFFFF, width 3
+  rotation    15
+  scale       1
+  opacity     0.9
+  tracks      none
+
+Shape 1: circle "sun"
+  center      (900, 150)
+  radius      60
+  fill        #FFD400
+  stroke      none
+  rotation    0
+  scale       1
+  opacity     1
+  tracks
+    scale    ease=easeInOut loop=true length=2s keys=2
+      [0] t=0s value=1
+      [1] t=2s value=1.5
+
+Shape 2: ellipse "pond"
+  center      (300, 500)
+  radii       120 x 50
+  fill        #00C2FF
+  stroke      none
+  rotation    0
+  scale       1
+  opacity     0.7
+  tracks      none
+
+Shape 3: line "horizon"
+  center      (640, 400)
+  half-vector (640, 0)
+  fill        none
+  stroke      #CCCCCC, width 2
+  rotation    0
+  scale       1
+  opacity     1
+  tracks
+    rotate   ease=linear loop=false length=3s keys=2
+      [0] t=0s value=0
+      [1] t=3s value=10
+
+Shape 4: polygon "star"
+  center      (900, 500)
+  polygon     5 corners, radius 80
+  fill        #7B2FF7
+  stroke      none
+  rotation    0
+  scale       1
+  opacity     1
+  tracks
+    rotate   ease=linear loop=false length=6s keys=3
+      [0] t=0s value=0
+      [1] t=3s value=180
+      [2] t=6s value=360
+    scale    ease=linear loop=false length=6s keys=3
+      [0] t=0s value=1
+      [1] t=3s value=1.4
+      [2] t=6s value=1

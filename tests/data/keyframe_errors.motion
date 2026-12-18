@@ -1,0 +1,15 @@
+canvas 400 300 {
+    duration: 4s;
+}
+
+rectangle box {
+    position(10, 10);
+    size(20, 20);
+    fill("#FF0000");
+
+    animate {
+        duration: 2s;
+        keyframe 0s { rotate(0); }
+        keyframe 3s { }
+    }
+}

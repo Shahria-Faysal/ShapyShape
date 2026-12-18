@@ -1,0 +1,62 @@
+// One of every shape, each with a different kind of animation.
+canvas 1280 720 {
+    background "#101820";
+    fps 30;
+    duration: 6s;
+}
+
+rectangle card {
+    position(200, 150);
+    size(240, 140);
+    fill("#FF5733");
+    stroke("#FFFFFF");
+    strokeWidth(3);
+    rotate(15);
+    opacity(90);
+}
+
+circle sun {
+    position(900, 150);
+    radius(60);
+    fill("#FFD400");
+
+    animate {
+        scale: 1 -> 1.5;
+        duration: 2s;
+        ease: easeInOut;
+        loop: true;
+    }
+}
+
+ellipse pond {
+    position(300, 500);
+    radiusX(120);
+    radiusY(50);
+    fill("#00C2FF");
+    opacity(70);
+}
+
+line horizon {
+    start(0, 400);
+    end(1280, 400);
+    stroke("#CCCCCC");
+    strokeWidth(2);
+
+    animate {
+        rotate: 0 -> 10;
+        duration: 3s;
+    }
+}
+
+polygon star {
+    position(900, 500);
+    radius(80);
+    corners(5);
+    fill("#7B2FF7");
+
+    animate {
+        keyframe 0s { rotate(0); scale(1); }
+        keyframe 3s { rotate(180); scale(1.4); }
+        keyframe 6s { rotate(360); scale(1); }
+    }
+}

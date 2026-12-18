@@ -1,0 +1,80 @@
+// Phase 9 demo: several shapes moving and rotating at the same time.
+// Run:  motionc preview examples/multi_motion.motion --loop
+canvas 800 600 {
+    background: "#101820";
+    fps: 60;
+    duration: 4s;
+}
+
+// Slides right while spinning a full turn (two properties, one block).
+rectangle bar {
+    position(120, 120);
+    size(140, 24);
+    fill("#FF5733");
+    stroke("#FFFFFF");
+    strokeWidth(2);
+    animate {
+        x: 120 -> 680;
+        rotate: 0 -> 360;
+        duration: 4s;
+        ease: easeInOut;
+    }
+}
+
+// Follows a diamond-shaped path and fades in and out (keyframes).
+circle ball {
+    position(120, 300);
+    radius(30);
+    fill("#00C2FF");
+    animate {
+        keyframe 0s { position(120, 300); opacity(100); }
+        keyframe 1s { position(400, 520); opacity(40); }
+        keyframe 2s { position(680, 300); opacity(100); }
+        keyframe 3s { position(400, 90); opacity(40); }
+        keyframe 4s { position(120, 300); opacity(100); }
+    }
+}
+
+// Spins and pulses in the middle, repeating every 2 seconds.
+polygon gem {
+    position(400, 300);
+    radius(60);
+    corners(6);
+    fill("#A855F7");
+    stroke("#FFFFFF");
+    strokeWidth(4);
+    animate {
+        rotate: 0 -> 360;
+        scale: 1 -> 1.6;
+        duration: 2s;
+        loop: true;
+    }
+}
+
+// Rises while fading, repeating (eased, looping).
+ellipse pond {
+    position(680, 500);
+    radiusX(70);
+    radiusY(28);
+    fill("#7CFFB2");
+    animate {
+        y: 500 -> 150;
+        opacity: 100 -> 30;
+        duration: 2s;
+        ease: easeOut;
+        loop: true;
+    }
+}
+
+// A line turning around its midpoint.
+line beam {
+    start(100, 560);
+    end(700, 560);
+    stroke("#FFD400");
+    strokeWidth(8);
+    animate {
+        rotate: 0 -> 180;
+        duration: 4s;
+        ease: easeInOut;
+    }
+}

@@ -1,0 +1,7 @@
+// Every problem below is a lexical error.
+canvas 1280 720 {
+    fps 60 @;
+    duration: 5ms;
+    background "#151515;
+}
+circle ball { radius(3.5.2); } # done

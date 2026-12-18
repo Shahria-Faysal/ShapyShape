@@ -1,0 +1,53 @@
+// Keyframes with easing. Easing shapes the movement between two
+// neighbouring keyframes and starts over in every segment.
+canvas 800 600 {
+    background "#101820";
+    fps 30;
+    duration: 4s;
+}
+
+rectangle slider {
+    position(100, 100);
+    size(80, 80);
+    fill("#FF5733");
+
+    animate {
+        ease: easeInOut;
+        keyframe 0s {
+            position(100, 100);
+            rotate(0);
+        }
+        keyframe 2s {
+            position(500, 100);
+            rotate(90);
+        }
+        keyframe 4s {
+            position(500, 500);
+            rotate(180);
+        }
+    }
+}
+
+// Scale and opacity pulse; the whole block repeats every 2 seconds.
+circle pulse {
+    position(400, 300);
+    radius(30);
+    fill("#00C2FF");
+
+    animate {
+        ease: easeIn;
+        loop: true;
+        keyframe 0s {
+            scale(1);
+            opacity(100);
+        }
+        keyframe 1s {
+            scale(2);
+            opacity(40);
+        }
+        keyframe 2s {
+            scale(1);
+            opacity(100);
+        }
+    }
+}

@@ -1,0 +1,14 @@
+// An odd canvas size: MP4 (yuv420p) needs even sizes, so the exporter pads
+// it to 322x242 with the background color.
+canvas 321 241 {
+    background: "#101820";
+    fps: 10;
+    duration: 1s;
+}
+
+rectangle box {
+    position(60, 120);
+    size(40, 40);
+    fill("#FF5733");
+    animate { x: 60 -> 260; duration: 1s; }
+}

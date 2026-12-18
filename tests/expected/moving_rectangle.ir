@@ -1,0 +1,20 @@
+IR Program
+Canvas
+  size        1280 x 720
+  background  #151515
+  fps         60
+  duration    5s
+Shapes: 1
+
+Shape 0: rectangle "box"
+  center      (200, 300)
+  size        150 x 100
+  fill        #FF5733
+  stroke      none
+  rotation    0
+  scale       1
+  opacity     1
+  tracks
+    x        ease=linear loop=false length=3s keys=2
+      [0] t=0s value=200
+      [1] t=3s value=900

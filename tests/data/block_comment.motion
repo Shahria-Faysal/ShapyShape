@@ -1,0 +1,4 @@
+canvas 100 100 { fps: 30; duration: 1s; }
+/* C-style comments
+   are not part of MotionC */
+circle c { position(50, 50); radius(5); }

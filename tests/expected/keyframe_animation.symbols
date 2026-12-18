@@ -1,0 +1,5 @@
+Symbol table (2 shapes)
+  #   Name  Kind       Declared  Properties  Animations
+  0   box   rectangle  8:1       5           1
+  1   ball  circle     31:1      3           1
+No semantic errors.

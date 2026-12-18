@@ -1,0 +1,20 @@
+// MotionC lexer sample
+canvas 1280 720 {
+    background "#151515";
+    fps 60;
+    duration: 5s;
+}
+
+rectangle box {
+    position(200, 300);
+    size(150, 100);
+    fill("#FF5733");
+    rotate(-15);
+
+    animate {
+        x: 100 -> 900;
+        duration: 0.5s;
+        ease: easeInOut;
+        loop: true;
+    }
+}

@@ -1,0 +1,48 @@
+// Bouncing ball: a looping keyframe animation with easing.
+// The ball falls and rises every 2 seconds; its shadow grows when the ball
+// is close to the ground. Good as a looping GIF:
+//   motionc export examples/bouncing_ball.motion --format gif
+canvas 640 360 {
+    background: "#0B132B";
+    fps: 50;
+    duration: 4s;
+}
+
+// The floor.
+line ground {
+    start(80, 320);
+    end(560, 320);
+    stroke("#5BC0BE");
+    strokeWidth(4);
+}
+
+// Shadow on the floor: wide and strong when the ball lands.
+ellipse shadow {
+    position(320, 318);
+    radiusX(60);
+    radiusY(8);
+    fill("#3A506B");
+    opacity(60);
+    animate {
+        ease: easeInOut;
+        loop: true;
+        keyframe 0s { scale(0.4); opacity(30); }
+        keyframe 1s { scale(1);   opacity(100); }
+        keyframe 2s { scale(0.4); opacity(30); }
+    }
+}
+
+circle ball {
+    position(320, 80);
+    radius(30);
+    fill("#FFB703");
+    stroke("#FB8500");
+    strokeWidth(4);
+    animate {
+        ease: easeInOut;
+        loop: true;
+        keyframe 0s { position(320, 80); }
+        keyframe 1s { position(320, 288); }
+        keyframe 2s { position(320, 80); }
+    }
+}

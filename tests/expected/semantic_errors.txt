@@ -1,0 +1,25 @@
+data/semantic_errors.motion:2:16
+Semantic Error: Invalid color "#12345": expected '#' followed by 6 hexadecimal digits, such as "#FF5733"
+data/semantic_errors.motion:3:9
+Semantic Error: fps must be greater than 0 and at most 120 (found 0)
+data/semantic_errors.motion:9:15
+Semantic Error: 'size' height must be greater than 0 (found -20)
+data/semantic_errors.motion:10:10
+Semantic Error: Invalid color "#GG0000": expected '#' followed by 6 hexadecimal digits, such as "#FF5733"
+data/semantic_errors.motion:11:5
+Semantic Error: Property 'radius' cannot be used on rectangle shapes (valid for: circle, polygon)
+data/semantic_errors.motion:12:13
+Semantic Error: 'opacity' must be between 0 and 100 (found 150)
+data/semantic_errors.motion:15:11
+Semantic Error: Shape name 'box' is already declared at line 7
+data/semantic_errors.motion:23:13
+Semantic Error: 'corners' must be a whole number between 3 and 64 (found 2)
+data/semantic_errors.motion:25:9
+Semantic Error: Property 'width' cannot be animated (animatable properties: x, y, rotate, scale, opacity)
+data/semantic_errors.motion:32:12
+Semantic Error: 'radius' must be greater than 0 (found 0)
+data/semantic_errors.motion:35:18
+Semantic Error: Keyframe time 1s must be later than the previous keyframe time 2s (line 34)
+data/semantic_errors.motion:36:18
+Semantic Error: Keyframe time 9s exceeds the canvas duration of 5s
+12 semantic error(s)

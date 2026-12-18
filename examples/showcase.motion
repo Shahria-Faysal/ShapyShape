@@ -1,0 +1,103 @@
+// MotionC showcase: every shape and every animation feature in one scene.
+//   shapes:     rectangle, circle, ellipse, line, polygon
+//   properties: position, size, radius, radiusX/radiusY, corners, start/end,
+//               fill, stroke, strokeWidth, rotate, scale, opacity
+//   animation:  tweens, keyframes, linear/easeIn/easeOut/easeInOut, loop
+//
+//   motionc compile examples/showcase.motion
+//   motionc preview examples/showcase.motion
+//   motionc export  examples/showcase.motion --format mp4 --output showcase.mp4
+canvas 1280 720 {
+    background: "#0D1B2A";
+    fps: 60;
+    duration: 6s;
+}
+
+// Title bar: slides in from the left (easeOut tween).
+rectangle banner {
+    position(-300, 90);
+    size(560, 70);
+    fill("#E63946");
+    animate { x: -300 -> 340; duration: 1.5s; ease: easeOut; }
+}
+
+// Sun: grows in, then keeps pulsing (looping keyframes).
+circle sun {
+    position(1040, 180);
+    radius(70);
+    fill("#FFB703");
+    stroke("#FB8500");
+    strokeWidth(6);
+    animate {
+        ease: easeInOut;
+        loop: true;
+        keyframe 0s { scale(1); }
+        keyframe 1s { scale(1.15); }
+        keyframe 2s { scale(1); }
+    }
+}
+
+// Planet: travels around a rectangle path (keyframes, linear).
+circle planet {
+    position(240, 300);
+    radius(26);
+    fill("#4CC9F0");
+    animate {
+        keyframe 0s   { position(240, 300); }
+        keyframe 1.5s { position(840, 300); }
+        keyframe 3s   { position(840, 600); }
+        keyframe 4.5s { position(240, 600); }
+        keyframe 6s   { position(240, 300); }
+    }
+}
+
+// Gem: spins and changes size while fading in (several tweens at once).
+polygon gem {
+    position(540, 450);
+    radius(80);
+    corners(5);
+    fill("#9D4EDD");
+    stroke("#FFFFFF");
+    strokeWidth(4);
+    opacity(0);
+    animate {
+        rotate: 0 -> 360;
+        scale: 0.5 -> 1.2;
+        opacity: 0 -> 100;
+        duration: 3s;
+        ease: easeInOut;
+    }
+}
+
+// Cloud: drifts slowly across the screen (linear tween, transparent).
+ellipse cloud {
+    position(1300, 330);
+    radiusX(110);
+    radiusY(40);
+    fill("#F1FAEE");
+    opacity(70);
+    animate { x: 1400 -> -150; duration: 6s; }
+}
+
+// Radar arm: sweeps around its middle forever (looping tween).
+line sweep {
+    start(1040, 460);
+    end(1040, 660);
+    stroke("#80FFDB");
+    strokeWidth(5);
+    animate { rotate: 0 -> 360; duration: 2s; loop: true; }
+}
+
+// A box that rises, turns and fades out at the end (easeIn keyframes).
+rectangle crate {
+    position(240, 660);
+    size(90, 90);
+    fill("#2A9D8F");
+    stroke("#E9F5DB");
+    strokeWidth(3);
+    animate {
+        ease: easeIn;
+        keyframe 4s { position(240, 660); rotate(0);  opacity(100); }
+        keyframe 6s { position(240, 420); rotate(90); opacity(0); }
+    }
+}

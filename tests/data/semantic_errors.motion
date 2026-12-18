@@ -1,0 +1,38 @@
+canvas 1280 720 {
+    background "#12345";
+    fps 0;
+    duration: 5s;
+}
+
+rectangle box {
+    position(100, 100);
+    size(150, -20);
+    fill("#GG0000");
+    radius(30);
+    opacity(150);
+}
+
+rectangle box {
+    position(0, 0);
+    size(10, 10);
+}
+
+polygon star {
+    position(400, 300);
+    radius(60);
+    corners(2);
+    animate {
+        width: 10 -> 20;
+        duration: 1s;
+    }
+}
+
+circle ball {
+    position(200, 200);
+    radius(0);
+    animate {
+        keyframe 2s { opacity(50); }
+        keyframe 1s { opacity(60); }
+        keyframe 9s { opacity(70); }
+    }
+}

@@ -1,0 +1,17 @@
+// INTENTIONALLY BROKEN: shows a lexical error (stage 2).
+// The lexer finds characters that are not part of the language.
+//
+//   motionc compile examples/errors/lexical_error.motion
+//
+// Expected:
+//   lexical_error.motion:14:14
+//   Lexical Error: Unexpected character: '@'
+//   lexical_error.motion:15:10
+//   Lexical Error: Unterminated string literal: '"#FF5733);'
+canvas 400 300 { fps: 30; duration: 2s; }
+
+circle ball {
+    position(@200, 150);
+    fill("#FF5733);
+    radius(40);
+}

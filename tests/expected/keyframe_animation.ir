@@ -1,0 +1,42 @@
+IR Program
+Canvas
+  size        800 x 600
+  background  #101820
+  fps         30
+  duration    4s
+Shapes: 2
+
+Shape 0: rectangle "box"
+  center      (100, 100)
+  size        100 x 100
+  fill        #FF5733
+  stroke      #FFFFFF, width 2
+  rotation    0
+  scale       1
+  opacity     1
+  tracks
+    x        ease=linear loop=false length=4s keys=3
+      [0] t=0s value=100
+      [1] t=2s value=500
+      [2] t=4s value=500
+    y        ease=linear loop=false length=4s keys=3
+      [0] t=0s value=100
+      [1] t=2s value=100
+      [2] t=4s value=500
+    rotate   ease=linear loop=false length=4s keys=3
+      [0] t=0s value=0
+      [1] t=2s value=90
+      [2] t=4s value=180
+
+Shape 1: circle "ball"
+  center      (400, 300)
+  radius      40
+  fill        #00C2FF
+  stroke      none
+  rotation    0
+  scale       1
+  opacity     1
+  tracks
+    opacity  ease=easeInOut loop=true length=2s keys=2
+      [0] t=0s value=1
+      [1] t=2s value=0.2

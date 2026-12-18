@@ -1,0 +1,16 @@
+canvas 1280 720 {
+    background "#151515";
+    fps 60;
+    duration: 5s;
+}
+
+rectangle box {
+    position(200, 300);
+    size(150, 100);
+    fill("#FF5733");
+
+    animate {
+        x: 200 -> 900;
+        duration: 3s;
+    }
+}
