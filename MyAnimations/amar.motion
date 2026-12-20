@@ -30,3 +30,19 @@ circle ball2 {
         ease: easeInOut;
     }
 }
+
+polygon hex {
+    position(400, 150);
+    radius(50);
+    corners(6);
+    fill("#FF5733");
+    stroke("#FFFFFF");
+    strokeWidth(2);
+
+    animate {
+        rotate: 0 -> 360;
+        duration: 4s;
+        ease: easeInOut;
+    }
+}
+
