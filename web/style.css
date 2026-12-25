@@ -111,7 +111,7 @@ select {
     align-items: center;
     gap: 10px;
 }
-#add-shape {
+#add-shape, #add-animation {
     padding: 2px 6px;
     font-size: 11px;
     border-radius: 3px;

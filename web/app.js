@@ -278,20 +278,13 @@
         return name;
     }
 
-    $('add-shape').addEventListener('change', (e) => {
-        const kind = e.target.value;
-        const make = SHAPE_TEMPLATES[kind];
-        e.target.value = '';
-        if (!make || editor.readOnly) return;
-
-        const name = uniqueShapeName(kind);
+    function insertSnippet(snippet) {
         const start = editor.selectionStart;
         const end = editor.selectionEnd;
         const before = editor.value.slice(0, start);
         const after = editor.value.slice(end);
         const prefix = before.length === 0 ? '' : (before.endsWith('\n\n') ? '' : (before.endsWith('\n') ? '\n' : '\n\n'));
         const suffix = after.length === 0 ? '' : (after.startsWith('\n') ? '' : '\n');
-        const snippet = make(name);
         const text = prefix + snippet + suffix;
 
         editor.focus();
@@ -299,9 +292,96 @@
             editor.setRangeText(text, start, end, 'end');
             editor.dispatchEvent(new Event('input'));
         }
+        return start + prefix.length;
+    }
+
+    $('add-shape').addEventListener('change', (e) => {
+        const kind = e.target.value;
+        const make = SHAPE_TEMPLATES[kind];
+        e.target.value = '';
+        if (!make || editor.readOnly) return;
+
+        const name = uniqueShapeName(kind);
+        const snippetStart = insertSnippet(make(name));
         // Highlight the generated shape name so the user can rename it immediately.
-        const nameStart = start + prefix.length + kind.length + 1;
+        const nameStart = snippetStart + kind.length + 1;
         editor.setSelectionRange(nameStart, nameStart + name.length);
+        updateCursor();
+    });
+
+    const ANIMATION_TEMPLATES = {
+        move:
+            `animate {\n    x: 100 -> 700;\n    duration: 2s;\n    ease: easeInOut;\n    loop: true;\n}`,
+        bounce:
+            `animate {\n    y: 150 -> 450;\n    duration: 1.5s;\n    ease: easeInOut;\n    loop: true;\n}`,
+        rotate:
+            `animate {\n    rotate: 0 -> 360;\n    duration: 3s;\n    ease: linear;\n    loop: true;\n}`,
+        scale:
+            `animate {\n    scale: 1 -> 1.4;\n    duration: 1.5s;\n    ease: easeInOut;\n    loop: true;\n}`,
+        fade:
+            `animate {\n    opacity: 100 -> 20;\n    duration: 2s;\n    ease: easeInOut;\n    loop: true;\n}`,
+        keyframes:
+            `animate {\n    ease: easeInOut;\n    loop: true;\n    keyframe 0s { position(150, 300); opacity(100); }\n    keyframe 1.5s { position(400, 150); scale(1.3); }\n    keyframe 3s { position(650, 300); opacity(100); }\n}`,
+    };
+
+    function findShapeInsertionPoint(src, pos) {
+        const shapeRe = /\b(?:rectangle|circle|ellipse|polygon|line)\s+[A-Za-z_]\w*\s*\{/g;
+        const shapes = [];
+        let m;
+        while ((m = shapeRe.exec(src)) !== null) {
+            const openBrace = m.index + m[0].length - 1;
+            let depth = 0;
+            let closeBrace = -1;
+            for (let i = openBrace; i < src.length; i++) {
+                if (src[i] === '{') depth++;
+                else if (src[i] === '}') {
+                    depth--;
+                    if (depth === 0) {
+                        closeBrace = i;
+                        break;
+                    }
+                }
+            }
+            if (closeBrace !== -1) {
+                shapes.push({ start: m.index, openBrace, closeBrace });
+            }
+        }
+        if (shapes.length === 0) return -1;
+
+        for (const s of shapes) {
+            if (pos > s.openBrace && pos <= s.closeBrace) {
+                let depth = 0;
+                for (let i = s.openBrace; i < pos; i++) {
+                    if (src[i] === '{') depth++;
+                    else if (src[i] === '}') depth--;
+                }
+                return depth === 1 ? pos : s.closeBrace;
+            }
+        }
+
+        let target = shapes[0];
+        for (const s of shapes) {
+            if (s.start <= pos) target = s;
+        }
+        return target.closeBrace;
+    }
+
+    $('add-animation').addEventListener('change', (e) => {
+        const kind = e.target.value;
+        const tpl = ANIMATION_TEMPLATES[kind];
+        e.target.value = '';
+        if (!tpl || editor.readOnly) return;
+
+        const targetPos = findShapeInsertionPoint(editor.value, editor.selectionStart);
+        if (targetPos === -1) {
+            setStatus('Add a shape first before inserting an animation.', 'error');
+            editor.focus();
+            return;
+        }
+
+        editor.setSelectionRange(targetPos, targetPos);
+        const snippet = tpl.split('\n').map((line) => '    ' + line).join('\n');
+        insertSnippet(snippet);
         updateCursor();
     });
 
