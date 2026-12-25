@@ -100,10 +100,21 @@ select {
 .pane-head {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 5px 12px;
     background: var(--panel);
     border-bottom: 1px solid var(--line);
     font: 12px var(--mono);
+}
+.pane-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+#add-shape {
+    padding: 2px 6px;
+    font-size: 11px;
+    border-radius: 3px;
 }
 
 /* ---- editor: a textarea with a line-number gutter --------------------- */

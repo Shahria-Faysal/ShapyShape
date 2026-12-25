@@ -26,7 +26,17 @@
   <section class="pane editor-pane">
     <div class="pane-head">
       <span>program.motion</span>
-      <span class="muted" id="cursor-pos">1:1</span>
+      <div class="pane-actions">
+        <select id="add-shape" title="Insert a default shape snippet at the cursor" aria-label="Add shape">
+          <option value="">+ Add shape</option>
+          <option value="circle">Circle</option>
+          <option value="rectangle">Rectangle</option>
+          <option value="ellipse">Ellipse</option>
+          <option value="line">Line</option>
+          <option value="polygon">Polygon</option>
+        </select>
+        <span class="muted" id="cursor-pos">1:1</span>
+      </div>
     </div>
     <div class="editor">
       <div class="gutter" id="gutter" aria-hidden="true"></div>

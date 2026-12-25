@@ -253,6 +253,58 @@
         editor.focus();
     });
 
+    // ---- shape snippets --------------------------------------------------------
+
+    const SHAPE_TEMPLATES = {
+        circle: (name) =>
+            `circle ${name} {\n    position(400, 300);\n    radius(50);\n    fill("#00C2FF");\n}`,
+        rectangle: (name) =>
+            `rectangle ${name} {\n    position(400, 300);\n    size(160, 100);\n    fill("#FF5733");\n}`,
+        ellipse: (name) =>
+            `ellipse ${name} {\n    position(400, 300);\n    radiusX(100);\n    radiusY(50);\n    fill("#2ECC71");\n}`,
+        line: (name) =>
+            `line ${name} {\n    start(200, 300);\n    end(600, 300);\n    stroke("#F5E614");\n    strokeWidth(4);\n}`,
+        polygon: (name) =>
+            `polygon ${name} {\n    position(400, 300);\n    radius(60);\n    corners(5);\n    fill("#9B59B6");\n}`,
+    };
+
+    function uniqueShapeName(kind) {
+        const base = 'my' + kind[0].toUpperCase() + kind.slice(1);
+        let name = base;
+        let n = 2;
+        while (new RegExp(`\\b${name}\\b`).test(editor.value)) {
+            name = `${base}${n++}`;
+        }
+        return name;
+    }
+
+    $('add-shape').addEventListener('change', (e) => {
+        const kind = e.target.value;
+        const make = SHAPE_TEMPLATES[kind];
+        e.target.value = '';
+        if (!make || editor.readOnly) return;
+
+        const name = uniqueShapeName(kind);
+        const start = editor.selectionStart;
+        const end = editor.selectionEnd;
+        const before = editor.value.slice(0, start);
+        const after = editor.value.slice(end);
+        const prefix = before.length === 0 ? '' : (before.endsWith('\n\n') ? '' : (before.endsWith('\n') ? '\n' : '\n\n'));
+        const suffix = after.length === 0 ? '' : (after.startsWith('\n') ? '' : '\n');
+        const snippet = make(name);
+        const text = prefix + snippet + suffix;
+
+        editor.focus();
+        if (!document.execCommand('insertText', false, text)) {
+            editor.setRangeText(text, start, end, 'end');
+            editor.dispatchEvent(new Event('input'));
+        }
+        // Highlight the generated shape name so the user can rename it immediately.
+        const nameStart = start + prefix.length + kind.length + 1;
+        editor.setSelectionRange(nameStart, nameStart + name.length);
+        updateCursor();
+    });
+
     // ---- tabs --------------------------------------------------------------------
 
     function selectTab(name) {
