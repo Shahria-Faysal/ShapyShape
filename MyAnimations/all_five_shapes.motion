@@ -1,0 +1,85 @@
+// All 5 MotionC shapes with animations
+canvas 800 600 {
+    background: "#101820";
+    fps: 60;
+    duration: 4s;
+}
+
+// 1. Rectangle
+rectangle box {
+    position(150, 150);
+    size(140, 80);
+    fill("#FF5733");
+    stroke("#FFFFFF");
+    strokeWidth(2);
+
+    animate {
+        x: 150 -> 650;
+        rotate: 0 -> 180;
+        duration: 4s;
+        ease: easeInOut;
+    }
+}
+
+// 2. Circle
+circle orb {
+    position(200, 350);
+    radius(45);
+    fill("#00C2FF");
+
+    animate {
+        loop: true;
+        ease: easeInOut;
+        keyframe 0s { scale(1);   opacity(100); }
+        keyframe 1s { scale(1.4); opacity(50);  }
+        keyframe 2s { scale(1);   opacity(100); }
+    }
+}
+
+// 3. Ellipse
+ellipse oval {
+    position(600, 350);
+    radiusX(90);
+    radiusY(40);
+    fill("#2ECC71");
+    stroke("#FFFFFF");
+    strokeWidth(2);
+
+    animate {
+        rotate: 0 -> 360;
+        duration: 4s;
+        ease: linear;
+    }
+}
+
+// 4. Line
+line beam {
+    start(250, 500);
+    end(550, 500);
+    stroke("#F5E614");
+    strokeWidth(5);
+
+    animate {
+        rotate: -15 -> 15;
+        duration: 2s;
+        ease: easeInOut;
+        loop: true;
+    }
+}
+
+// 5. Polygon
+polygon pentagon {
+    position(400, 300);
+    radius(60);
+    corners(5);
+    fill("#9B59B6");
+    stroke("#FFFFFF");
+    strokeWidth(2);
+
+    animate {
+        rotate: 0 -> 360;
+        scale: 0.8 -> 1.2;
+        duration: 4s;
+        ease: easeInOut;
+    }
+}
