@@ -1,92 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MotionC - online editor</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShapyShape - online editor</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header class="topbar">
-  <div class="brand"><span class="logo">MotionC</span><span class="tag">2D motion graphics compiler, running in your browser</span></div>
-  <div class="actions">
-    <label class="field">Example
-      <select id="examples"></select>
-    </label>
-    <button id="btn-compile" title="Compile (Ctrl+Enter)">Compile</button>
-    <label class="check"><input type="checkbox" id="auto-compile" checked> auto</label>
-    <span class="sep"></span>
-    <button id="btn-gif" title="Download an animated GIF">Export GIF</button>
-    <button id="btn-video" title="Record the animation as a video file">Export video</button>
-  </div>
-</header>
+  <header class="topbar">
+    <div class="brand"><span class="logo">ShapyShape</span><span class="tag">2D motion graphics compiler, running in
+        your browser</span></div>
+    <div class="actions">
+      <label class="field">Example
+        <select id="examples"></select>
+      </label>
+      <button id="btn-compile" title="Compile (Ctrl+Enter)">Compile</button>
+      <label class="check"><input type="checkbox" id="auto-compile" checked> auto</label>
+      <span class="sep"></span>
+      <button id="btn-gif" title="Download an animated GIF">Export GIF</button>
+      <button id="btn-video" title="Record the animation as a video file">Export video</button>
+    </div>
+  </header>
 
-<main class="workspace">
-  <section class="pane editor-pane">
-    <div class="pane-head">
-      <span>program.motion</span>
-      <div class="pane-actions">
-        <select id="add-shape" title="Insert a default shape snippet at the cursor" aria-label="Add shape">
-          <option value="">+ Add shape</option>
-          <option value="circle">Circle</option>
-          <option value="rectangle">Rectangle</option>
-          <option value="ellipse">Ellipse</option>
-          <option value="line">Line</option>
-          <option value="polygon">Polygon</option>
-        </select>
-        <select id="add-animation" title="Insert an animation snippet at the cursor" aria-label="Add animation">
-          <option value="">+ Add animation</option>
-          <option value="move">Move (X)</option>
-          <option value="bounce">Move (Y)</option>
-          <option value="rotate">Rotate</option>
-          <option value="scale">Scale / Pulse</option>
-          <option value="fade">Fade (Opacity)</option>
-          <option value="keyframes">Keyframes</option>
-        </select>
-        <span class="muted" id="cursor-pos">1:1</span>
+  <main class="workspace">
+    <section class="pane editor-pane">
+      <div class="pane-head">
+        <span>program.motion</span>
+        <div class="pane-actions">
+          <select id="add-shape" title="Insert a default shape snippet at the cursor" aria-label="Add shape">
+            <option value="">+ Add shape</option>
+            <option value="circle">Circle</option>
+            <option value="rectangle">Rectangle</option>
+            <option value="ellipse">Ellipse</option>
+            <option value="line">Line</option>
+            <option value="polygon">Polygon</option>
+          </select>
+          <select id="add-animation" title="Insert an animation snippet at the cursor" aria-label="Add animation">
+            <option value="">+ Add animation</option>
+            <option value="move">Move (X)</option>
+            <option value="bounce">Move (Y)</option>
+            <option value="rotate">Rotate</option>
+            <option value="scale">Scale / Pulse</option>
+            <option value="fade">Fade (Opacity)</option>
+            <option value="keyframes">Keyframes</option>
+          </select>
+          <span class="muted" id="cursor-pos">1:1</span>
+        </div>
       </div>
-    </div>
-    <div class="editor">
-      <div class="gutter" id="gutter" aria-hidden="true"></div>
-      <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"
-                aria-label="MotionC source code"></textarea>
-    </div>
-  </section>
+      <div class="editor">
+        <div class="gutter" id="gutter" aria-hidden="true"></div>
+        <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"
+          aria-label="MotionC source code"></textarea>
+      </div>
+    </section>
 
-  <section class="pane preview-pane">
-    <div class="pane-head">
-      <span>Preview</span>
-      <span class="muted" id="canvas-info"></span>
-    </div>
-    <div class="stage" id="stage">
-      <canvas id="canvas" width="800" height="600"></canvas>
-      <div class="stage-empty" id="stage-empty">Compile a program to see it here.</div>
-    </div>
-    <div class="transport">
-      <button id="btn-play" class="icon" title="Play / pause (Space)">Pause</button>
-      <button id="btn-restart" class="icon" title="Restart (R)">Restart</button>
-      <label class="check"><input type="checkbox" id="loop"> loop</label>
-      <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time">
-      <span class="time" id="time">0.00 / 0.00 s</span>
-    </div>
+    <section class="pane preview-pane">
+      <div class="pane-head">
+        <span>Preview</span>
+        <span class="muted" id="canvas-info"></span>
+      </div>
+      <div class="stage" id="stage">
+        <canvas id="canvas" width="800" height="600"></canvas>
+        <div class="stage-empty" id="stage-empty">Compile a program to see it here.</div>
+      </div>
+      <div class="transport">
+        <button id="btn-play" class="icon" title="Play / pause (Space)">Pause</button>
+        <button id="btn-restart" class="icon" title="Restart (R)">Restart</button>
+        <label class="check"><input type="checkbox" id="loop"> loop</label>
+        <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Time">
+        <span class="time" id="time">0.00 / 0.00 s</span>
+      </div>
 
-    <div class="output">
-      <nav class="tabs" id="tabs">
-        <button data-tab="messages" class="active">Messages</button>
-        <button data-tab="tokens">Tokens</button>
-        <button data-tab="ast">AST</button>
-        <button data-tab="symbols">Symbols</button>
-        <button data-tab="ir">IR</button>
-        <button data-tab="reference">Reference</button>
-      </nav>
-      <div class="tab-body" id="tab-messages"><pre id="messages"></pre></div>
-      <div class="tab-body hidden" id="tab-tokens"><pre id="out-tokens"></pre></div>
-      <div class="tab-body hidden" id="tab-ast"><pre id="out-ast"></pre></div>
-      <div class="tab-body hidden" id="tab-symbols"><pre id="out-symbols"></pre></div>
-      <div class="tab-body hidden" id="tab-ir"><pre id="out-ir"></pre></div>
-      <div class="tab-body hidden" id="tab-reference">
-<pre class="reference">canvas WIDTH HEIGHT { background: "#RRGGBB"; fps: 60; duration: 4s; }
+      <div class="output">
+        <nav class="tabs" id="tabs">
+          <button data-tab="messages" class="active">Messages</button>
+          <button data-tab="tokens">Tokens</button>
+          <button data-tab="ast">AST</button>
+          <button data-tab="symbols">Symbols</button>
+          <button data-tab="ir">IR</button>
+          <button data-tab="reference">Reference</button>
+        </nav>
+        <div class="tab-body" id="tab-messages">
+          <pre id="messages"></pre>
+        </div>
+        <div class="tab-body hidden" id="tab-tokens">
+          <pre id="out-tokens"></pre>
+        </div>
+        <div class="tab-body hidden" id="tab-ast">
+          <pre id="out-ast"></pre>
+        </div>
+        <div class="tab-body hidden" id="tab-symbols">
+          <pre id="out-symbols"></pre>
+        </div>
+        <div class="tab-body hidden" id="tab-ir">
+          <pre id="out-ir"></pre>
+        </div>
+        <div class="tab-body hidden" id="tab-reference">
+          <pre class="reference">canvas WIDTH HEIGHT { background: "#RRGGBB"; fps: 60; duration: 4s; }
 
 rectangle name { position(x, y); size(w, h); }
 circle    name { position(x, y); radius(r); }
@@ -110,27 +123,30 @@ comments  // to the end of the line
 
 (0, 0) is the top-left corner, y grows downwards, position is the center.
 Shapes are drawn in order: later shapes are on top.</pre>
+        </div>
       </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span id="status">Loading the compiler...</span>
+    <span class="muted">Space play/pause &middot; R restart &middot; Ctrl+Enter compile</span>
+  </footer>
+
+  <div class="overlay hidden" id="overlay">
+    <div class="dialog">
+      <div class="dialog-title" id="dialog-title">Exporting</div>
+      <div class="progress">
+        <div class="bar" id="progress-bar"></div>
+      </div>
+      <div class="dialog-text" id="dialog-text"></div>
+      <button id="btn-cancel">Cancel</button>
     </div>
-  </section>
-</main>
-
-<footer class="statusbar">
-  <span id="status">Loading the compiler...</span>
-  <span class="muted">Space play/pause &middot; R restart &middot; Ctrl+Enter compile</span>
-</footer>
-
-<div class="overlay hidden" id="overlay">
-  <div class="dialog">
-    <div class="dialog-title" id="dialog-title">Exporting</div>
-    <div class="progress"><div class="bar" id="progress-bar"></div></div>
-    <div class="dialog-text" id="dialog-text"></div>
-    <button id="btn-cancel">Cancel</button>
   </div>
-</div>
 
-<script src="examples.js"></script>
-<script src="motionc.js"></script>
-<script src="app.js"></script>
+  <script src="examples.js"></script>
+  <script src="motionc.js"></script>
+  <script src="app.js"></script>
 </body>
+
 </html>
