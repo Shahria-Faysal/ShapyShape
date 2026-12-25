@@ -46,3 +46,14 @@ polygon hex {
     }
 }
 
+circle ballz {
+    position(200, 350);
+    radius(40);
+    fill("#00C2FF");
+    animate {
+        loop: true;
+        keyframe 0s { scale(1);   opacity(100); }
+        keyframe 1s { scale(1.5); opacity(40); }
+        keyframe 2s { scale(1);   opacity(100); }
+    }
+}
