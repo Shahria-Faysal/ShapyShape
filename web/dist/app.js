@@ -234,18 +234,22 @@
 
     const examples = window.MOTIONC_EXAMPLES || [];
     const select = $('examples');
+    let lastExampleValue = '';
     select.innerHTML = '<option value="">(choose)</option>' + examples
         .map((ex, i) => `<option value="${i}">${escapeHtml(ex.name)}</option>`).join('');
     select.addEventListener('change', () => {
         const ex = examples[Number(select.value)];
-        if (!ex) return;
-        if (editedSinceLoad && !confirm(`Replace your program with the example "${ex.name}"?`)) {
-            select.value = '';
+        if (!ex) {
+            lastExampleValue = '';
             return;
         }
+        if (editedSinceLoad && !confirm(`Replace your program with the example "${ex.name}"?`)) {
+            select.value = lastExampleValue;
+            return;
+        }
+        lastExampleValue = select.value;
         loadSource(ex.code, ex.name.replace(/^errors\//, ''));
         try { localStorage.setItem(STORAGE_KEY, editor.value); } catch (e) { /* storage off */ }
-        select.value = '';
         editor.focus();
     });
 
@@ -484,6 +488,8 @@
         if (saved && saved.trim() !== '') {
             loadSource(saved, 'animation');
         } else if (examples.length > 0) {
+            select.value = '0';
+            lastExampleValue = '0';
             loadSource(examples[0].code, examples[0].name);
         }
         requestAnimationFrame(frame);
